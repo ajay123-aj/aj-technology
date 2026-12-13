@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <title>5 Repetitive Business Tasks You Can Automate With AI Today</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#db2777"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.15" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C4DFF"/><stop offset="0.55" stop-color="#3B64F6"/><stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#0f172a" flood-opacity="0.28"/>
+    </filter>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="2" fill="#ffffff" fill-opacity="0.13"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <rect width="1600" height="900" fill="url(#shine)"/>
+  <circle cx="1480" cy="-40" r="300" fill="#ffffff" opacity="0.08"/>
+  <circle cx="1240" cy="980" r="360" fill="#ffffff" opacity="0.07"/>
+
+  <g>
+    <rect x="900" y="200" width="560" height="160" rx="30" fill="#ffffff" filter="url(#shadow)" /><text x="940" y="262" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="700" fill="#64748b" text-anchor="start">Customer</text><text x="940" y="306" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="28" font-weight="600" fill="#0f172a" text-anchor="start">Do you deliver to Surat?</text>
+    <rect x="980" y="400" width="540" height="200" rx="30" fill="#ffffff" filter="url(#shadow)" /><circle cx="1035" cy="455" r="26" fill="#db2777"/><path d="M1035 441 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#fff"/><text x="1078" y="463" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="700" fill="#64748b" text-anchor="start">AI assistant</text><text x="1020" y="520" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="600" fill="#0f172a" text-anchor="start">Yes! Delivery to Surat takes</text><text x="1020" y="558" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="600" fill="#0f172a" text-anchor="start">2 days. Want me to place it?</text>
+    <rect x="1240" y="640" width="250" height="90" rx="45" fill="#ffffff" filter="url(#shadow)" /><circle cx="1290" cy="685" r="15" fill="#7c3aed"/><path d="M1283 685 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="1395" y="694" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Auto-replied</text></g>
+
+  <!-- Label -->
+  <g transform="translate(100 120)">
+    <rect width="249" height="50" rx="25" fill="#ffffff"/>
+    <circle cx="26" cy="25" r="8" fill="url(#bg)"/>
+    <text x="44" y="33" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#0f172a">AI &amp; Automation</text>
+  </g>
+
+  <!-- Title -->
+  <text font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="60" font-weight="800" letter-spacing="-1.2" fill="#ffffff"><tspan x="100" y="413">5 Repetitive Business</tspan><tspan x="100" y="483">Tasks You Can Automate</tspan><tspan x="100" y="553">With AI Today</tspan></text>
+
+  <!-- Brand -->
+  <g transform="translate(100 752)">
+    <rect x="-6" y="-6" width="64" height="64" rx="17" fill="#ffffff" opacity="0.95"/>
+    <g transform="scale(0.8125)">
+      <rect width="64" height="64" rx="16" fill="url(#brand)"/>
+      <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11.5 47 L24 17 L36.5 47 H38 a9.5 9.5 0 0 0 9.5 -9.5 V27"/><path d="M17.5 37.5 H30.5"/>
+      </g>
+      <circle cx="47.5" cy="16.5" r="3.6" fill="#fff"/>
+    </g>
+    <text x="76" y="34" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="800" fill="#ffffff">Aj Technology</text>
+    <text x="306" y="34" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="500" fill="#ffffff" fill-opacity="0.8">ajtechhub.com/blog</text>
+  </g>
+</svg>
