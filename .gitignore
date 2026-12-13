@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js / build output
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files — secrets never go to git.
+# Only examples and the non-secret dev URLs are committed.
+.env
+.env.*
+!.env.example
+!.env.development
+
+# Local Claude Code settings (per machine)
+.claude/settings.local.json
+
+# Logs / OS / IDE
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+.vscode/
+.idea/
+*.pem

@@ -1,0 +1,37 @@
+# Node modules (we’ll install inside Docker)
+node_modules
+npm-debug.log
+yarn-error.log
+pnpm-lock.yaml
+package-lock.json
+
+# Local environment files
+.env
+.env.local
+.env.*.local
+
+# Logs and temp files
+logs
+*.log
+*.tmp
+tmp/
+
+# Git files
+.git
+.gitignore
+
+# Docker files
+Dockerfile
+.dockerignore
+
+# IDE / OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Build directories (for front-end or TypeScript)
+dist/
+build/
+out/

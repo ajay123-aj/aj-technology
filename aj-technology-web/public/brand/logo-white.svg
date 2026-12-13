@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" width="330" height="64">
+  <title>Aj Technology</title>
+  <defs>
+    <linearGradient id="aj-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C4DFF"/>
+      <stop offset="0.55" stop-color="#3B64F6"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="aj-gloss" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.3"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#aj-bg)"/>
+  <rect width="64" height="64" rx="16" fill="url(#aj-gloss)"/>
+  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11.5 47 L24 17 L36.5 47 H38 a9.5 9.5 0 0 0 9.5 -9.5 V27"/>
+    <path d="M17.5 37.5 H30.5"/>
+  </g>
+  <circle cx="47.5" cy="16.5" r="6.5" fill="#fff" opacity="0.28"/>
+  <circle cx="47.5" cy="16.5" r="3.6" fill="#fff"/>
+  <defs>
+    <linearGradient id="aj-text" x1="118" y1="0" x2="326" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C4DFF"/>
+      <stop offset="0.55" stop-color="#3B64F6"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <text x="80" y="43" font-family="'Space Grotesk', 'Inter', 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.8"><tspan fill="#FFFFFF">Aj</tspan><tspan fill="url(#aj-text)"> Technology</tspan></text>
+</svg>
