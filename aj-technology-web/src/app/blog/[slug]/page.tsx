@@ -11,6 +11,7 @@ import {
   formatBlogDate,
   getPublishedPost,
   readingMinutes,
+  resolveBlogImage,
 } from "@/lib/blog";
 import { getPublicSiteUrl } from "@/lib/publicSiteUrl";
 
@@ -24,7 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = post.seoTitle || post.title;
   const description = post.seoDescription || post.excerpt || undefined;
   const url = `/blog/${post.slug}`;
-  const images = post.coverImageUrl ? [{ url: post.coverImageUrl }] : undefined;
+  // Social networks don't render SVG link previews; for SVG banners fall back to the site's default OG image.
+  const cover = resolveBlogImage(post.coverImageUrl);
+  const shareable = cover && !/\.svg(\?|$)/i.test(cover);
+  const images = shareable ? [{ url: cover }] : undefined;
   return {
     title,
     description,
@@ -59,7 +63,7 @@ export default async function BlogPostPage({ params }: Props) {
         "@type": "BlogPosting",
         headline: post.title,
         description: post.seoDescription || post.excerpt,
-        image: post.coverImageUrl || undefined,
+        image: resolveBlogImage(post.coverImageUrl) || undefined,
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
         author: post.authorName ? { "@type": "Person", name: post.authorName } : { "@id": `${base}/#organization` },
@@ -111,7 +115,7 @@ export default async function BlogPostPage({ params }: Props) {
           {post.coverImageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- cover images are arbitrary admin URLs
             <img
-              src={post.coverImageUrl}
+              src={resolveBlogImage(post.coverImageUrl)}
               alt=""
               className="mx-auto mt-10 aspect-[16/9] w-full max-w-4xl rounded-2xl border border-fg/10 object-cover"
             />

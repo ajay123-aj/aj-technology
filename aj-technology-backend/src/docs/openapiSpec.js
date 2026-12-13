@@ -195,6 +195,45 @@ const blogPaths = {
       },
     },
   },
+  "/api/aj-web/blogs/upload-banner": {
+    post: {
+      tags: ["AJ-Web-Blogs"],
+      summary: "Upload a blog banner image (admin)",
+      description:
+        "**JWT required.** multipart/form-data with field `file`: SVG, PNG or JPG, max 5 MB. " +
+        "The type is checked from the file bytes; SVGs with scripts or event handlers are rejected. " +
+        "The file is stored on the server under `uploads/blog-banners/` and served at `{API base}/uploads/blog-banners/<file>`. " +
+        "Save the returned `url` as the post's `coverImageUrl`.",
+      security: [{ bearerAuth: [] }],
+      requestBody: {
+        required: true,
+        content: {
+          "multipart/form-data": {
+            schema: { type: "object", required: ["file"], properties: { file: { type: "string", format: "binary" } } },
+          },
+        },
+      },
+      responses: {
+        201: {
+          description: "Uploaded",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  url: { type: "string", example: "/uploads/blog-banners/1765650000000-3f9a1c2b7d4e5f60.png" },
+                  type: { type: "string", example: "image/png" },
+                  size: { type: "integer" },
+                },
+              },
+            },
+          },
+        },
+        400: { description: "Missing file, wrong type, unsafe SVG or too large", content: errorContent },
+        401: blogStdErrors[401],
+      },
+    },
+  },
   "/api/aj-web/blogs/{id}": {
     get: {
       tags: ["AJ-Web-Blogs"],

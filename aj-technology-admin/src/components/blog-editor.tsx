@@ -4,6 +4,7 @@ import Link from "next/link";
 import { marked } from "marked";
 import { useMemo, useState } from "react";
 import type { BlogPost, BlogPostInput, BlogStatus } from "@/lib/types/blog";
+import { BannerUpload } from "@/components/banner-upload";
 
 const inputClass =
   "mt-1 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-zinc-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100";
@@ -220,23 +221,7 @@ export function BlogEditor({ initial, saving, error, onSubmit, extraActions }: B
           <Field label="Author">
             <input value={authorName} maxLength={200} onChange={(e) => setAuthorName(e.target.value)} className={inputClass} />
           </Field>
-          <Field label="Cover image URL">
-            <input
-              type="url"
-              value={coverImageUrl}
-              onChange={(e) => setCoverImageUrl(e.target.value)}
-              className={inputClass}
-              placeholder="https://…"
-            />
-          </Field>
-          {coverImageUrl.trim() ? (
-            // eslint-disable-next-line @next/next/no-img-element -- arbitrary external URL preview
-            <img
-              src={coverImageUrl.trim()}
-              alt=""
-              className="aspect-video w-full rounded-lg border border-zinc-200 object-cover dark:border-zinc-700"
-            />
-          ) : null}
+          <BannerUpload value={coverImageUrl} onChange={setCoverImageUrl} />
         </Panel>
 
         <Panel title="SEO">

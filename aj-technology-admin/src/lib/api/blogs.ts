@@ -54,6 +54,25 @@ export function updateBlog(token: string, id: string, body: Partial<BlogPostInpu
   });
 }
 
+export interface BannerUploadResponse {
+  message: string;
+  /** Path relative to the API base, e.g. "/uploads/blog-banners/…png" — store as coverImageUrl. */
+  url: string;
+  type: string;
+  size: number;
+}
+
+/** Uploads an SVG, PNG or JPG banner (max 5 MB) to the backend server. */
+export function uploadBlogBanner(token: string, file: File) {
+  const form = new FormData();
+  form.append("file", file);
+  return apiRequest<BannerUploadResponse>(`${BASE}/upload-banner`, {
+    method: "POST",
+    token,
+    body: form,
+  });
+}
+
 export function deleteBlog(token: string, id: string) {
   return apiRequest<{ message: string }>(`${BASE}/${encodeURIComponent(id)}`, {
     method: "DELETE",

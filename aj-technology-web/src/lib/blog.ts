@@ -66,6 +66,18 @@ export async function getPublishedPost(slug: string): Promise<BlogPost | null> {
   }
 }
 
+/**
+ * Banner URL the browser can load. Uploaded banners are stored relative to the API base
+ * ("/uploads/blog-banners/…") and served by the backend; absolute URLs are used as-is.
+ */
+export function resolveBlogImage(url: string | null | undefined): string {
+  const u = (url ?? "").trim();
+  if (!u) return "";
+  if (/^(https?:)?\/\//i.test(u)) return u;
+  if (u.startsWith("/uploads/")) return apiUrl(u) ?? "";
+  return u;
+}
+
 export function formatBlogDate(iso: string | null): string {
   if (!iso) return "";
   return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });

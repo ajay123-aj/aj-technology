@@ -16,6 +16,7 @@ import { DeleteBlogDialog } from "@/components/delete-blog-dialog";
 import { listBlogs, updateBlog } from "@/lib/api/blogs";
 import type { BlogPost, BlogStatus } from "@/lib/types/blog";
 import { ApiError } from "@/lib/api/client";
+import { resolveAssetUrl } from "@/lib/asset-url";
 
 const LIMIT = 10;
 
@@ -194,11 +195,26 @@ export default function BlogsPage() {
               ) : (
                 rows.map((row) => (
                   <tr key={row._id} className="text-zinc-800 dark:text-zinc-200">
-                    <td className="max-w-xs px-4 py-3">
-                      <Link href={`/aj-web/blogs/${row._id}`} className="font-medium hover:underline">
-                        {row.title}
-                      </Link>
-                      <div className="truncate font-mono text-xs text-zinc-500">/blog/{row.slug}</div>
+                    <td className="max-w-sm px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        {row.coverImageUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- banner may be on the website or any external host
+                          <img
+                            src={resolveAssetUrl(row.coverImageUrl)}
+                            alt=""
+                            loading="lazy"
+                            className="h-10 w-[72px] shrink-0 rounded-md border border-zinc-200 object-cover dark:border-zinc-700"
+                          />
+                        ) : (
+                          <div className="h-10 w-[72px] shrink-0 rounded-md bg-gradient-to-br from-zinc-200 to-zinc-100 dark:from-zinc-800 dark:to-zinc-900" />
+                        )}
+                        <div className="min-w-0">
+                          <Link href={`/aj-web/blogs/${row._id}`} className="line-clamp-2 font-medium hover:underline">
+                            {row.title}
+                          </Link>
+                          <div className="truncate font-mono text-xs text-zinc-500">/blog/{row.slug}</div>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-4 py-3">{row.category || "—"}</td>
                     <td className="px-4 py-3">

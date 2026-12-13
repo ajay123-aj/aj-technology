@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/ui/PageHero";
 import CtaBanner from "@/components/ui/CtaBanner";
-import { BLOG_REVALIDATE_SECONDS, formatBlogDate, getPublishedPosts } from "@/lib/blog";
+import { BLOG_REVALIDATE_SECONDS, formatBlogDate, getPublishedPosts, resolveBlogImage } from "@/lib/blog";
 
 export const revalidate = BLOG_REVALIDATE_SECONDS;
 
@@ -63,7 +63,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
                 <Link key={post._id} href={`/blog/${post.slug}`} className="group card card-hover flex flex-col overflow-hidden">
                   {post.coverImageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element -- cover images are arbitrary admin URLs
-                    <img src={post.coverImageUrl} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                    <img src={resolveBlogImage(post.coverImageUrl)} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
                   ) : (
                     <div className="aspect-[16/9] w-full bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/30" aria-hidden />
                   )}

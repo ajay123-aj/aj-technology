@@ -4,9 +4,13 @@
  *   npm run seed:blogs              # insert posts whose slug doesn't exist yet (safe to re-run)
  *   npm run seed:blogs -- --draft   # insert them as drafts instead of published
  *
- * Existing posts (same slug) are never modified, so edits made in the admin are kept.
+ * Existing posts (same slug) are never overwritten, so edits made in the admin are kept.
+ * The only exception is the banner: a post with no cover (or the old website-static
+ * "/blog/banners/<slug>.svg" path) gets the starter banner. A banner uploaded in the admin is never replaced.
+ * Starter banners are copied from src/seed/banners/ into uploads/blog-banners/ (the admin upload folder).
  * Uses MONGODB_URI from .env (or the environment).
  */
+const fs = require("fs");
 const path = require("path");
 const dotenv = require("dotenv");
 
@@ -15,15 +19,30 @@ dotenv.config({ path: path.join(__dirname, "..", "..", ".env") });
 const { connectDb, mongoose } = require("../db/connectDb");
 const BlogPost = require("../models/BlogPost");
 const { BLOG_POSTS, AUTHOR } = require("./blogPosts");
+const { BLOG_BANNER_DIR, ensureUploadDirs } = require("../utils/uploads");
+
+/** Copies the starter banner into the uploads folder if it isn't there yet. */
+function installStarterBanner(slug) {
+  const src = path.join(__dirname, "banners", `${slug}.svg`);
+  const dest = path.join(BLOG_BANNER_DIR, `${slug}.svg`);
+  if (!fs.existsSync(src)) return false;
+  if (!fs.existsSync(dest)) fs.copyFileSync(src, dest);
+  return true;
+}
 
 async function main() {
   const asDraft = process.argv.includes("--draft");
   await connectDb(process.env.MONGODB_URI);
   await BlogPost.init(); // make sure the unique slug index exists
+  ensureUploadDirs();
 
   let inserted = 0;
   let skipped = 0;
+  let covers = 0;
   for (const post of BLOG_POSTS) {
+    if (!installStarterBanner(post.slug)) {
+      console.warn(`  ! missing src/seed/banners/${post.slug}.svg — run npm run banners:generate`);
+    }
     const doc = {
       authorName: AUTHOR,
       ...post,
@@ -35,13 +54,34 @@ async function main() {
     if (res.upsertedCount) {
       inserted += 1;
       console.log(`  + ${post.slug}`);
+      continue;
+    }
+    // Existing post: only fill in the banner when it has no cover yet (never replace a chosen image).
+    // eslint-disable-next-line no-await-in-loop
+    const cover = await BlogPost.updateOne(
+      {
+        slug: post.slug,
+        $or: [
+          { coverImageUrl: "" },
+          { coverImageUrl: null },
+          { coverImageUrl: { $exists: false } },
+          { coverImageUrl: `/blog/banners/${post.slug}.svg` }, // old website-static location
+        ],
+      },
+      { $set: { coverImageUrl: post.coverImageUrl } }
+    );
+    if (cover.modifiedCount) {
+      covers += 1;
+      console.log(`  ~ ${post.slug} (banner set to ${post.coverImageUrl})`);
     } else {
       skipped += 1;
       console.log(`  = ${post.slug} (already exists, left unchanged)`);
     }
   }
 
-  console.log(`\n[seed:blogs] ${inserted} inserted, ${skipped} skipped (${BLOG_POSTS.length} total).`);
+  console.log(
+    `\n[seed:blogs] ${inserted} inserted, ${covers} banners added, ${skipped} unchanged (${BLOG_POSTS.length} total).`
+  );
 }
 
 main()

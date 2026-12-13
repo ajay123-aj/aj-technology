@@ -1,12 +1,20 @@
 const express = require("express");
+const multer = require("multer");
 const { body, param, query, validationResult } = require("express-validator");
 const { mongoose } = require("../db/connectDb");
 const BlogPost = require("../models/BlogPost");
 const { BLOG_STATUSES } = require("../models/BlogPost");
 const { requireAuth } = require("../middleware/auth");
 const { buildSort, blogListFilter, BLOG_SORT_FIELDS } = require("../utils/listQuery");
+const { MAX_BANNER_BYTES, detectBannerType, saveBanner, removeBannerIfUnused } = require("../utils/uploads");
 
 const router = express.Router();
+
+/** Banner upload: kept in memory, validated by content, then written to disk by saveBanner(). */
+const bannerUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_BANNER_BYTES, files: 1 },
+});
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PUBLIC_FIELDS = "-createdBy -updatedBy";
@@ -213,6 +221,33 @@ router.get(
   }
 );
 
+/**
+ * POST /upload-banner  (multipart/form-data, field "file": SVG, PNG or JPG, max 5 MB)
+ * Returns { url } — a path relative to the API base, to store as the post's coverImageUrl.
+ */
+router.post("/upload-banner", requireAuth, (req, res) => {
+  bannerUpload.single("file")(req, res, (err) => {
+    if (err) {
+      const message =
+        err.code === "LIMIT_FILE_SIZE" ? `Image is larger than ${MAX_BANNER_BYTES / (1024 * 1024)} MB` : err.message;
+      return res.status(400).json({ error: message });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'Attach an image in the "file" field' });
+    }
+    const type = detectBannerType(req.file.buffer);
+    if (type.error) {
+      return res.status(400).json({ error: type.error });
+    }
+    try {
+      const url = saveBanner(req.file.buffer, type.ext);
+      return res.status(201).json({ message: "Banner uploaded", url, type: type.mime, size: req.file.size });
+    } catch (error) {
+      return handleServerError(res, error);
+    }
+  });
+});
+
 router.get("/:id", requireAuth, [idParam, sendValidationError], requireDb, async (req, res) => {
   try {
     const row = await BlogPost.findById(req.params.id).lean();
@@ -259,6 +294,7 @@ router.patch("/:id", requireAuth, [idParam, ...writeValidators(false), sendValid
     if (!post) {
       return res.status(404).json({ error: "Blog post not found" });
     }
+    const previousCover = post.coverImageUrl;
 
     for (const key of WRITABLE_FIELDS) {
       if (req.body[key] !== undefined) post[key] = req.body[key];
@@ -278,6 +314,9 @@ router.patch("/:id", requireAuth, [idParam, ...writeValidators(false), sendValid
 
     post.updatedBy = req.admin.id;
     await post.save();
+    if (previousCover && previousCover !== post.coverImageUrl) {
+      await removeBannerIfUnused(BlogPost, previousCover);
+    }
     return res.json({ message: "Blog post updated", data: post.toObject() });
   } catch (error) {
     return handleServerError(res, error);
@@ -290,6 +329,7 @@ router.delete("/:id", requireAuth, [idParam, sendValidationError], requireDb, as
     if (!deleted) {
       return res.status(404).json({ error: "Blog post not found" });
     }
+    await removeBannerIfUnused(BlogPost, deleted.coverImageUrl);
     return res.json({ message: "Blog post deleted" });
   } catch (error) {
     return handleServerError(res, error);

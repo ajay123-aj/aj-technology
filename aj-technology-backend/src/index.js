@@ -9,6 +9,7 @@ const { ensureSuperAdmin } = require("./seed/ensureSuperAdmin");
 const adminsRouter = require("./routes/admins");
 const ajWebRouter = require("./routes/ajWeb");
 const ajEmailEditorRouter = require("./routes/ajEmailEditor");
+const { UPLOADS_ROOT, ensureUploadDirs, setUploadHeaders } = require("./utils/uploads");
 
 const envPath = path.join(__dirname, "..", ".env");
 dotenv.config({ path: envPath });
@@ -97,6 +98,13 @@ apiRouter.get("/health", (_req, res) => {
     db,
   });
 });
+
+// Uploaded files (blog banners …) stored on this server's disk — public, read-only.
+ensureUploadDirs();
+apiRouter.use(
+  "/uploads",
+  express.static(UPLOADS_ROOT, { index: false, dotfiles: "deny", fallthrough: true, setHeaders: setUploadHeaders })
+);
 
 apiRouter.use("/api/admins", adminsRouter);
 apiRouter.use("/api/aj-web", ajWebRouter);

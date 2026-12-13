@@ -35,3 +35,5 @@ Dockerfile
 dist/
 build/
 out/
+# Uploaded files are runtime data — mount a volume at /app/uploads instead of baking them in
+uploads/
